@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cumpleaños</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="invitacion.css">
+</head>
+<body>
+  <div id="pantalla-sobre">
+    <div class="sobre" id="sobre">
+      <div class="sobre-fondo"></div>
+      <div class="sobre-carta">
+        <small>Estás invitado</small>
+        <strong>18</strong>              
+      </div>
+      <div class="sobre-frente"></div>
+      <div class="sobre-solapa"></div>
+      <div class="sobre-sello">A</div>   
+    </div>
+    <p class="texto-tocar">Tocá el sobre para abrirlo</p>
+  </div>
+
+  < class="contenedor">
+    <!-- TARJETA PRINCIPAL -->
+    <div class="tarjeta">
+      <h1 class="edad">18</h1>                                   
+      <p class="nombre">Agus</p>                                 
+      <p class="frase">Los invito a festejar mi cumpleaños</p>  
+
+      <div class="fecha">
+        <span>Domingo</span>                 
+        <span class="dia">27</span>         
+        <span>diciembre 2026</span>         
+      </div>
+    </div>
+
+    <h2>Dónde y a qué hora</h2>
+
+    <div class="grilla">
+      <div class="caja">
+        <h3>Lugar</h3>          
+        <p class="dato-chico">Calle Isla Trinidad N° 420</p>  
+        <a class="boton boton-rojo"
+           href="https://maps.app.goo.gl/i8g7wWsaHXjP1MRo6"
+           target="_blank">
+          Ver en Google Maps
+        </a>
+      </div>
+
+      <div class="caja">
+        <h3>Hora</h3>
+        <p class="dato-grande">13:00 h</p>          
+        <p class="dato-chico">Hasta las 20:00 h</p> 
+      </div>
+
+      <div class="caja-llevar">
+        Llevar toalla y traje de baño            
+      </div>
+
+    </div>
+
+    <div class="confirmar">
+      <h2>Confirmá tu asistencia</h2>
+      <p>Avisame antes del <strong>17 de diciembre</strong></p>
+      
+    </div>
+    <footer>
+      <span>Agus</span>         
+      <span>27.12.2026</span>   
+    </footer>
+
+  </div>
+  <script>
+    // Abrir el sobre 
+    var sobre = document.getElementById("sobre");
+    var pantallaSobre = document.getElementById("pantalla-sobre");
+
+    sobre.addEventListener("click", function () {
+      sobre.classList.add("abierto");
+      setTimeout(function () {
+        pantallaSobre.classList.add("oculto");
+      }, 1500);
+    });
+  </script>
+
+</body>
+</html>
