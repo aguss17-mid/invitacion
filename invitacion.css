@@ -1,0 +1,377 @@
+:root {
+      --fondo: #0a0709;        /* negro del fondo */
+      --texto: #f1f0f3;        /* texto principal (casi blanco) */
+      --gris: #aaa8b2;         /* texto secundario */
+      --plateado: #c9c8cf;     /* detalles plateados */
+      --rojo: #d3162f;         /* botones */
+      --rojo-claro: #ff4a62;   /* nombre del cumpleañero */
+      --bordo: #6b0f1f;        /* color del sobre y detalles */
+      --panel: #150b0f;        /* fondo de las cajitas */
+      --linea: rgba(201, 200, 207, 0.2); /* bordes finitos */
+    }
+
+    /* =====================================================
+       ESTILOS GENERALES
+       ===================================================== */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 16px;
+      background-color: var(--fondo);
+      /* manchas bordó difuminadas en el fondo */
+      background-image: radial-gradient(60% 40% at 50% 0%, rgba(107, 15, 31, 0.55), transparent 70%);
+      color: var(--texto);
+      font-family: "Jost", sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    /* Contenedor que centra todo el contenido */
+    .contenedor {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* =====================================================
+       1) EL SOBRE (pantalla de entrada)
+       ===================================================== */
+    #pantalla-sobre {
+      position: fixed;       /* tapa toda la pantalla */
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      background-color: var(--fondo);
+      background-image: radial-gradient(circle, rgba(139, 20, 40, 0.45), transparent 70%);
+      transition: opacity 1s;  /* para que desaparezca suave */
+    }
+
+    /* Esta clase se agrega con JavaScript cuando se abre el sobre */
+    #pantalla-sobre.oculto {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sobre {
+      position: relative;
+      width: 340px;
+      max-width: 88vw;
+      aspect-ratio: 3 / 2;   /* proporción de un sobre */
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .sobre:hover {
+      transform: translateY(-5px) rotate(-1deg);
+    }
+
+    /* Parte de atrás del sobre */
+    .sobre-fondo {
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      background: linear-gradient(160deg, #4d0a17, #2e050d);
+      box-shadow: 0 40px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    /* La carta que está adentro del sobre */
+    .sobre-carta {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 7%;
+      height: 86%;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      background: linear-gradient(#f3f2f5, #bdbcc4);
+      color: var(--bordo);
+      transition: transform 1s;
+    }
+
+    .sobre-carta small {
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .sobre-carta strong {
+      font-family: "Bodoni Moda", serif;
+      font-size: 56px;
+      line-height: 1;
+    }
+
+    /* Frente del sobre (con el corte en V arriba) */
+    .sobre-frente {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 6px;
+      background: linear-gradient(165deg, #78111f, #3b0710);
+      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    /* Solapa triangular de arriba */
+    .sobre-solapa {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 58%;
+      z-index: 4;
+      background: linear-gradient(#a31a31, #6b0f1f);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: transform 0.7s, z-index 0s 0.35s;
+    }
+
+    /* Sello plateado con la inicial */
+    .sobre-sello {
+      position: absolute;
+      left: 50%;
+      top: 58%;
+      z-index: 5;
+      width: 60px;
+      height: 60px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 35% 30%, #f6f6f8, #a2a2ad 58%, #5a5a65);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+      font-family: "Bodoni Moda", serif;
+      font-weight: 700;
+      font-size: 24px;
+      color: #2e050d;
+      transition: opacity 0.3s;
+    }
+
+    /* Cuando el sobre tiene la clase "abierto": se da vuelta la solapa,
+       desaparece el sello y sube la carta */
+    .sobre.abierto .sobre-solapa { transform: rotateX(180deg); z-index: 1; }
+    .sobre.abierto .sobre-sello  { opacity: 0; }
+    .sobre.abierto .sobre-carta  { transform: translateY(-60%); }
+
+    .texto-tocar {
+      margin: 0;
+      color: var(--gris);
+      letter-spacing: 1px;
+      animation: parpadeo 2s infinite;
+    }
+
+    @keyframes parpadeo {
+      0%, 100% { opacity: 0.4; }
+      50%      { opacity: 1; }
+    }
+
+    /* =====================================================
+       2) TARJETA PRINCIPAL (18, nombre, frase, fecha)
+       ===================================================== */
+    .tarjeta {
+      margin: 50px 0 30px;
+      padding: 50px 24px;
+      text-align: center;
+      border: 1px solid var(--linea);
+      border-radius: 4px;
+      background: linear-gradient(rgba(107, 15, 31, 0.28), rgba(10, 7, 9, 0.2));
+      /* borde rojo interior */
+      outline: 1px solid rgba(211, 22, 47, 0.45);
+      outline-offset: -9px;
+    }
+
+    /* El número grande plateado */
+    .edad {
+      margin: 0;
+      font-family: "Bodoni Moda", serif;
+      font-weight: 700;
+      font-size: clamp(120px, 34vw, 230px); /* se achica en celulares */
+      line-height: 0.9;
+      /* efecto de texto plateado con degradé */
+      background: linear-gradient(#ffffff, #c9c8cf 45%, #6a6972);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nombre {
+      margin: 10px 0;
+      font-family: "Bodoni Moda", serif;
+      font-weight: 700;
+      font-size: clamp(34px, 7vw, 54px);
+      color: var(--rojo-claro);
+    }
+
+    .frase {
+      margin: 0 auto;
+      max-width: 400px;
+      font-family: "Bodoni Moda", serif;
+      font-style: italic;
+      font-size: clamp(22px, 4.5vw, 32px);
+      line-height: 1.3;
+    }
+
+    /* Fila de la fecha:  Sábado | 19 | diciembre 2026 */
+    .fecha {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 30px auto 0;
+      padding: 14px 0;
+      max-width: 420px;
+      border-top: 1px solid var(--linea);
+      border-bottom: 1px solid var(--linea);
+      color: var(--gris);
+    }
+
+    .fecha .dia {
+      font-family: "Bodoni Moda", serif;
+      font-weight: 700;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--texto);
+    }
+
+    /* =====================================================
+       3) DETALLES (lugar, hora, qué llevar)
+       ===================================================== */
+    h2 {
+      margin: 40px 0 20px;
+      font-family: "Bodoni Moda", serif;
+      font-weight: 500;
+      font-size: clamp(26px, 4vw, 36px);
+    }
+
+    /* Grilla de cajitas: 1 columna en celular, 2 en compu */
+    .grilla {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 750px) {
+      .grilla { grid-template-columns: 1fr 1fr; }
+    }
+
+    .caja {
+      padding: 24px;
+      border: 1px solid var(--linea);
+      border-radius: 4px;
+      background-color: var(--panel);
+    }
+
+    .caja h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--gris);
+    }
+
+    .dato-grande {
+      margin: 0;
+      font-family: "Bodoni Moda", serif;
+      font-weight: 700;
+      font-size: clamp(26px, 4vw, 34px);
+      line-height: 1.2;
+    }
+
+    .dato-chico {
+      margin: 4px 0 18px;
+      color: var(--gris);
+    }
+
+    /* Caja ancha bordó de "qué llevar" (ocupa las 2 columnas) */
+    .caja-llevar {
+      grid-column: 1 / -1;
+      padding: 26px;
+      border-radius: 4px;
+      background: linear-gradient(120deg, var(--bordo), #3b0710);
+      border: 1px solid rgba(255, 74, 98, 0.4);
+      font-family: "Bodoni Moda", serif;
+      font-style: italic;
+      font-size: clamp(22px, 4vw, 30px);
+      text-align: center;
+    }
+
+    /* =====================================================
+       BOTONES
+       ===================================================== */
+    .boton {
+      display: inline-block;
+      padding: 14px 26px;
+      border-radius: 999px;  /* bordes bien redondos */
+      font-family: "Jost", sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s;
+    }
+
+    .boton:hover {
+      transform: translateY(-2px);
+    }
+
+    .boton-rojo {
+      background-color: var(--rojo);
+      color: white;
+    }
+
+    .boton-borde {
+      background-color: transparent;
+      color: var(--texto);
+      border-color: var(--linea);
+    }
+
+    /* =====================================================
+       4) CONFIRMAR ASISTENCIA
+       ===================================================== */
+    .confirmar {
+      padding: 30px 0 40px;
+    }
+
+    .confirmar p {
+      color: var(--gris);
+      max-width: 500px;
+    }
+
+    .confirmar label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .confirmar input {
+      width: 100%;
+      max-width: 400px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      border: 1px solid var(--linea);
+      border-radius: 8px;
+      background-color: var(--panel);
+      color: var(--texto);
+      font-family: inherit;
+      font-size: 16px;
+    }
+
+    /* =====================================================
+       PIE DE PÁGINA
+       ===================================================== */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      padding: 24px 0 40px;
+      border-top: 1px solid var(--linea);
+      color: var(--gris);
+      font-size: 14px;
+    }
